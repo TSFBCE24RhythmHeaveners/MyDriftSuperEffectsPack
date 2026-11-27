@@ -18,6 +18,12 @@ vec4 n_nzxw3be_image(vec2 uv) {
     return texture(u_currentTexture, uv);
 }
 
+vec4 n_nptjuvi_image(vec2 uv) {
+    vec4 col = n_nzxw3be_image(uv);
+    vec3 rgb = mix(vec3(luma(col)), col.rgb, 0.0);
+    return vec4(clamp(rgb, 0.0, 1.0), col.a);
+}
+
 float n_nq1k9e8_value(vec2 uv) {
     return pv_red() / (abs(255.0) < 1e-6 ? 1e-6 : 255.0);
 }
@@ -34,16 +40,21 @@ vec4 n_nhurcjz_color(vec2 uv) {
     return vec4(n_nq1k9e8_value(uv), n_n8wedta_value(uv), n_nip0cwx_value(uv), 1.0);
 }
 
+vec4 n_ny4mh3b_image(vec2 uv) {
+    vec4 b = n_nptjuvi_image(uv);
+    vec4 l = n_nhurcjz_color(uv);
+    vec3 rgb = b.rgb * l.rgb;
+    return vec4(mix(b.rgb, rgb, clamp(1.0 * l.a, 0.0, 1.0)), b.a);
+}
+
 float n_nqj1xrh_value(vec2 uv) {
     return pv_lvl() / (abs(100.0) < 1e-6 ? 1e-6 : 100.0);
 }
 
-vec4 n_nwnhr9e_image(vec2 uv) {
-    vec4 col = n_nzxw3be_image(uv);
-    vec3 duo = mix(vec4(0.0, 0.0, 0.0, 1.0).rgb, n_nhurcjz_color(uv).rgb, smoothstep(0.0, 1.0, luma(col)));
-    return vec4(mix(col.rgb, duo, n_nqj1xrh_value(uv)), col.a);
+vec4 n_ncpb1qf_image(vec2 uv) {
+    return mix(n_nzxw3be_image(uv), n_ny4mh3b_image(uv), clamp(n_nqj1xrh_value(uv), 0.0, 1.0));
 }
 
 void main() {
-    fragColor = n_nwnhr9e_image(v_texCoord);
+    fragColor = n_ncpb1qf_image(v_texCoord);
 }

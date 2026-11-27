@@ -22,33 +22,29 @@ vec3 hsv2rgb(vec3 c) {
     return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
 }
 
-vec4 n_nlphsoy_image(vec2 uv) {
+vec4 n_npkt36g_image(vec2 uv) {
     return texture(u_currentTexture, uv);
 }
 
-vec4 n_neomp47_image(vec2 uv) {
-    vec4 col = n_nlphsoy_image(uv);
-    vec3 rgb = mix(vec3(luma(col)), col.rgb, 0.05);
+vec4 n_nb6o80k_image(vec2 uv) {
+    vec4 col = n_npkt36g_image(uv);
+    vec3 rgb = mix(vec3(luma(col)), col.rgb, 0.0625);
     return vec4(clamp(rgb, 0.0, 1.0), col.a);
 }
 
-float n_nr5vnkb_value(vec2 uv) {
-    return pv_value();
-}
-
-vec4 n_npqnliv_image(vec2 uv) {
-    vec4 col = n_neomp47_image(uv);
+vec4 n_nk6med6_image(vec2 uv) {
+    vec4 col = n_nb6o80k_image(uv);
     vec3 hsv = rgb2hsv(col.rgb);
-    hsv.x = fract(hsv.x + n_nr5vnkb_value(uv) / 360.0);
+    hsv.x = fract(hsv.x + pv_value() / 360.0);
     return vec4(hsv2rgb(hsv), col.a);
 }
 
-vec4 n_n00kzif_image(vec2 uv) {
-    vec4 col = n_npqnliv_image(uv);
-    vec3 rgb = mix(vec3(luma(col)), col.rgb, 40.0);
+vec4 n_njvx9d2_image(vec2 uv) {
+    vec4 col = n_nk6med6_image(uv);
+    vec3 rgb = mix(vec3(luma(col)), col.rgb, 16.0);
     return vec4(clamp(rgb, 0.0, 1.0), col.a);
 }
 
 void main() {
-    fragColor = n_n00kzif_image(v_texCoord);
+    fragColor = n_njvx9d2_image(v_texCoord);
 }
