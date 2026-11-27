@@ -1,0 +1,115 @@
+{
+  "id": "multi_transform",
+  "displayName": "Transformation",
+  "category": "glitch",
+  "order": 1234500005,
+  "description": "Transformation without transformation layers.",
+  "backend": "gpu",
+  "parameters": [
+    {
+      "identifier": "size",
+      "displayName": "Size",
+      "type": "float",
+      "minValue": 0.02,
+      "maxValue": 10,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "xpos",
+      "displayName": "X Position",
+      "type": "float",
+      "minValue": -1,
+      "maxValue": 1,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "ypos",
+      "displayName": "Y Position",
+      "type": "float",
+      "minValue": -1,
+      "maxValue": 1,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "angle",
+      "displayName": "Rotation",
+      "type": "float",
+      "minValue": -360,
+      "maxValue": 360,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "xstretch",
+      "displayName": "Stretch X",
+      "type": "float",
+      "minValue": 0.02,
+      "maxValue": 10,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "ystretch",
+      "displayName": "Stretch Y",
+      "type": "float",
+      "minValue": 0.02,
+      "maxValue": 10,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "xskew",
+      "displayName": "Skew X",
+      "type": "float",
+      "minValue": -4,
+      "maxValue": 4,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "yskew",
+      "displayName": "Skew Y",
+      "type": "float",
+      "minValue": -4,
+      "maxValue": 4,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "xpivot",
+      "displayName": "Pivot X",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "ypivot",
+      "displayName": "Pivot Y",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "wrap",
+      "displayName": "Wrap",
+      "type": "bool",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

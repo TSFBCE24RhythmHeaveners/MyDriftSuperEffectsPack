@@ -3,7 +3,7 @@
   "displayName": "Twirl",
   "category": "glitch",
   "order": 4175400002,
-  "description": "A port of AVS4You Video Editor's twirl effect.",
+  "description": "A port of AVS4You Video Editor's twirl effect. (WARNING: This is inaccurate, so we can't have nice things.)",
   "backend": "gpu",
   "parameters": [
     {

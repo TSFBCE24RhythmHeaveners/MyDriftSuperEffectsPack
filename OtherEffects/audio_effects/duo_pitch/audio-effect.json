@@ -1,0 +1,82 @@
+{
+  "id": "duo_pitch",
+  "displayName": "Double Pitch",
+  "category": "voice",
+  "icon": "star",
+  "order": 1234500001,
+  "backend": "juce",
+  "processor": "graph",
+  "prerollMs": 0,
+  "parameters": [
+    {
+      "identifier": "pitch",
+      "displayName": "Pitch (Primary)",
+      "type": "float",
+      "minValue": 0.5,
+      "maxValue": 2,
+      "defaultValue": 1,
+      "ui": {
+        "unit": "x"
+      }
+    },
+    {
+      "identifier": "pitch2_",
+      "displayName": "Pitch (Secondary)",
+      "type": "float",
+      "minValue": 0.5,
+      "maxValue": 2,
+      "defaultValue": 1,
+      "ui": {
+        "unit": "x"
+      }
+    },
+    {
+      "identifier": "bypass",
+      "displayName": "Bypass (Primary)",
+      "type": "bool",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "bypass2_",
+      "displayName": "Bypass (Secondary)",
+      "type": "bool",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0
+    }
+  ],
+  "graph": {
+    "version": 1,
+    "chain": [
+      {
+        "id": "pq1uyie",
+        "type": "classic.pitch",
+        "knobs": {
+          "pitch": {
+            "param": "pitch2_"
+          }
+        },
+        "bypass": {
+          "param": "bypass2_"
+        }
+      },
+      {
+        "id": "pqi974q",
+        "type": "classic.pitch",
+        "knobs": {
+          "pitch": {
+            "param": "pitch"
+          }
+        },
+        "bypass": {
+          "param": "bypass"
+        }
+      }
+    ]
+  },
+  "nextFeatures": [
+    "audio:graph"
+  ]
+}

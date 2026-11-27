@@ -9,9 +9,9 @@
       "identifier": "vpeaks",
       "displayName": "Vertical Peaks",
       "type": "float",
-      "minValue": 0.1,
+      "minValue": 0.05,
       "maxValue": 20,
-      "defaultValue": 0.1
+      "defaultValue": 0.05
     },
     {
       "identifier": "vamount",
@@ -41,9 +41,9 @@
       "identifier": "hpeaks",
       "displayName": "Horizontal Peaks",
       "type": "float",
-      "minValue": 0.1,
+      "minValue": 0.05,
       "maxValue": 20,
-      "defaultValue": 0.1
+      "defaultValue": 0.05
     },
     {
       "identifier": "hamount",

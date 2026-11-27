@@ -9,15 +9,8 @@ uniform float angle;
 float pv_degree() { return degree; }
 float pv_angle() { return angle; }
 
-vec4 over(vec4 top, vec4 bot) {
-    float oa = top.a + bot.a * (1.0 - top.a);
-    if (oa <= 0.0001) return vec4(0.0);
-    vec3 rgb = (top.rgb * top.a + bot.rgb * bot.a * (1.0 - top.a)) / oa;
-    return vec4(rgb, oa);
-}
-
 float n_nhdcjm8_value(vec2 uv) {
-    return 1.8 / (abs(pv_degree()) < 1e-6 ? 1e-6 : pv_degree());
+    return 2.0 / (abs(pv_degree()) < 1e-6 ? 1e-6 : pv_degree());
 }
 
 float n_nyk28t8_value(vec2 uv) {
@@ -41,14 +34,6 @@ vec4 n_nmnpffg_image(vec2 uv) {
     return n_n1bpgag_image(p);
 }
 
-vec4 n_ni1736a_color(vec2 uv) {
-    return vec4(0.0, 0.0, 0.0, 1.0);
-}
-
-vec4 n_np9gawy_image(vec2 uv) {
-    return over(n_nmnpffg_image(uv), n_ni1736a_color(uv));
-}
-
 void main() {
-    fragColor = n_np9gawy_image(v_texCoord);
+    fragColor = n_nmnpffg_image(v_texCoord);
 }

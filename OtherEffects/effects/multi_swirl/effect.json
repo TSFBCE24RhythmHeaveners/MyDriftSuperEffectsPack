@@ -1,0 +1,74 @@
+{
+  "id": "multi_swirl",
+  "displayName": "Swirl Master",
+  "category": "glitch",
+  "order": 1234500004,
+  "backend": "gpu",
+  "parameters": [
+    {
+      "identifier": "radius",
+      "displayName": "Radius",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 2,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "ratio",
+      "displayName": "Ratio",
+      "type": "float",
+      "minValue": 0.05,
+      "maxValue": 10,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "xpos",
+      "displayName": "X Position",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "ypos",
+      "displayName": "Y Position",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "smoothmode",
+      "displayName": "Smooth",
+      "type": "bool",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "angle",
+      "displayName": "Angle",
+      "type": "float",
+      "minValue": -360,
+      "maxValue": 360,
+      "defaultValue": 90
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}
