@@ -1,0 +1,75 @@
+{
+  "id": "smth_smoothblur",
+  "displayName": "Smooth Blur",
+  "category": "impact",
+  "order": 1234500007,
+  "description": "ehh, smooth?",
+  "backend": "gpu",
+  "parameters": [
+    {
+      "identifier": "radius",
+      "displayName": "Radius",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 100,
+      "defaultValue": 20,
+      "ui": {
+        "unit": "px"
+      }
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {
+        "id": "buf0",
+        "scale": 1
+      },
+      {
+        "id": "buf1",
+        "scale": 1
+      }
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "pass1.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "buf0"
+        }
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "pass2.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "buf0"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "buf1"
+        }
+      },
+      {
+        "passIndex": 2,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "buf1"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}
