@@ -6,7 +6,7 @@
   "backend": "gpu",
   "parameters": [
     {
-      "identifier": "lsync",
+      "identifier": "linesync",
       "displayName": "Line sync",
       "type": "float",
       "minValue": 0,
@@ -14,8 +14,40 @@
       "defaultValue": 0
     },
     {
-      "identifier": "slices",
+      "identifier": "lsyncsize",
       "displayName": "Line sync size",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 60,
+      "defaultValue": 10
+    },
+    {
+      "identifier": "lsyncspeed",
+      "displayName": "Line sync speed",
+      "type": "float",
+      "minValue": 0.02,
+      "maxValue": 10,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "lsphase",
+      "displayName": "Line sync phase",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 10,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "lsyncalt",
+      "displayName": "Step sync",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "slices",
+      "displayName": "Step sync size",
       "type": "float",
       "minValue": 2,
       "maxValue": 120,
@@ -23,24 +55,23 @@
     },
     {
       "identifier": "changesPerSecond",
-      "displayName": "Line sync speed",
+      "displayName": "Step sync speed",
       "type": "float",
       "minValue": 0,
       "maxValue": 60,
       "defaultValue": 60
     },
     {
-      "identifier": "lsphase",
-      "displayName": "Line sync phase",
-      "type": "seed",
-      "defaultValue": 0,
-      "ui": {
-        "control": "seed"
-      }
+      "identifier": "ssphase",
+      "displayName": "Step sync phase",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1000,
+      "defaultValue": 0.5
     },
     {
       "identifier": "tiltsync",
-      "displayName": "Vertical sync",
+      "displayName": "Tilt sync",
       "type": "float",
       "minValue": -10,
       "maxValue": 10,
@@ -96,7 +127,7 @@
       "type": "float",
       "minValue": -10,
       "maxValue": 10,
-      "defaultValue": -1
+      "defaultValue": 1
     },
     {
       "identifier": "darkness",

@@ -5,10 +5,14 @@ out vec4 fragColor;
 uniform sampler2D u_currentTexture;
 uniform vec2 u_resolution;
 uniform float u_time;
-uniform float lsync;
+uniform float linesync;
+uniform float lsyncsize;
+uniform float lsyncspeed;
+uniform float lsphase;
+uniform float lsyncalt;
 uniform float slices;
 uniform float changesPerSecond;
-uniform float lsphase;
+uniform float ssphase;
 uniform float tiltsync;
 uniform float split;
 uniform float angle;
@@ -19,10 +23,14 @@ uniform float scanspeed;
 uniform float darkness;
 uniform float lines;
 uniform float rollSpeed;
-float pv_lsync() { return lsync; }
+float pv_linesync() { return linesync; }
+float pv_lsyncsize() { return lsyncsize; }
+float pv_lsyncspeed() { return lsyncspeed; }
+float pv_lsphase() { return lsphase; }
+float pv_lsyncalt() { return lsyncalt; }
 float pv_slices() { return slices; }
 float pv_changesPerSecond() { return changesPerSecond; }
-float pv_lsphase() { return lsphase; }
+float pv_ssphase() { return ssphase; }
 float pv_tiltsync() { return tiltsync; }
 float pv_split() { return split; }
 float pv_angle() { return angle; }
@@ -50,27 +58,84 @@ float hash21(vec2 p) {
     return fract((p3.x + p3.y) * p3.z);
 }
 
-vec4 x_nsqe32z_grad(float t) {
-    if (t <= 0.0) return vec4(0.498039, 0.0, 0.0, 1.0);
-    if (t < 1.0) return mix(vec4(0.498039, 0.0, 0.0, 1.0), vec4(0.501961, 0.0, 0.0, 1.0), (t - 0.0) / 1.0);
-    return vec4(0.501961, 0.0, 0.0, 1.0);
+float valueNoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
-float n_nn4gayv_mask(vec2 uv) {
-    float asp = u_resolution.x / max(u_resolution.y, 1.0);
-    vec2 q = floor(uv * vec2(asp, 1.0) * 400.0 / asp);
-    return mod(q.x + q.y, 2.0);
+float fbm(vec2 p) {
+    float v = 0.0;
+    float amp = 0.5;
+    for (int i = 0; i < 5; ++i) {
+        v += amp * valueNoise(p);
+        p *= 2.02;
+        amp *= 0.5;
+    }
+    return v;
 }
 
-vec4 n_nsqe32z_image(vec2 uv) {
-    vec4 col = vec4(vec3(n_nn4gayv_mask(uv)), 1.0);
-    float t = clamp(luma(col), 0.0, 1.0);
-    vec4 g = x_nsqe32z_grad(t);
-    return vec4(mix(col.rgb, g.rgb, 1.0 * g.a), col.a);
+vec4 n_n5yr33o_color(vec2 uv) {
+    return vec4(0.5, 0.0, 0.0, 1.0);
 }
 
 float n_nhwxfjo_value(vec2 uv) {
     return u_time * pv_tiltsync();
+}
+
+vec4 n_nmi94xa_color(vec2 uv) {
+    return vec4(1.0, 0.5, 0.0, 1.0);
+}
+
+vec4 n_nhimmu2_color(vec2 uv) {
+    return vec4(0.0, 0.5, 0.0, 1.0);
+}
+
+vec4 n_nac6kk5_image(vec2 uv) {
+    float ang = radians(0.0);
+    vec2 d = vec2(cos(ang), sin(ang));
+    float t = clamp(dot(uv - 0.5, d) / max(abs(d.x) + abs(d.y), 0.0001) + 0.5, 0.0, 1.0);
+    return mix(n_nmi94xa_color(uv), n_nhimmu2_color(uv), t);
+}
+
+float n_n6ggmyc_value(vec2 uv) {
+    return pv_lsyncsize();
+}
+
+float n_ndn5nzq_value(vec2 uv) {
+    return pv_lsphase();
+}
+
+float n_nsxhe1y_value(vec2 uv) {
+    return u_time * pv_lsyncspeed();
+}
+
+float n_n38a1l2_value(vec2 uv) {
+    return fbm(uv * vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0) * n_n6ggmyc_value(uv) + vec2(u_time * n_ndn5nzq_value(uv), u_time * n_ndn5nzq_value(uv) * 0.7) + vec2(n_nsxhe1y_value(uv) * 17.31, n_nsxhe1y_value(uv) * 7.77));
+}
+
+vec4 n_nbninal_image(vec2 uv) {
+    vec2 p = uv + (n_nac6kk5_image(uv).rg - 0.5) * 2.0 * 0.5;
+    return vec4(vec3(n_n38a1l2_value(clamp(p, 0.0, 1.0))), 1.0);
+}
+
+vec4 n_ncbpw9a_image(vec2 uv) {
+    vec4 col = n_nbninal_image(uv);
+    vec3 duo = mix(n_nmi94xa_color(uv).rgb, n_nhimmu2_color(uv).rgb, smoothstep(0.0, 1.0, luma(col)));
+    return vec4(mix(col.rgb, duo, 1.0), col.a);
+}
+
+float n_nduacnt_value(vec2 uv) {
+    return pv_linesync() / (abs(2.0) < 1e-6 ? 1e-6 : 2.0);
+}
+
+float n_nx0v75c_value(vec2 uv) {
+    return pv_ssphase();
 }
 
 vec4 n_n5qsvir_image(vec2 uv) {
@@ -78,11 +143,11 @@ vec4 n_n5qsvir_image(vec2 uv) {
 }
 
 vec4 n_np30cfz_image(vec2 uv) {
-    float tick = floor(u_time * pv_changesPerSecond()) + pv_lsphase() * 31.7;
+    float tick = floor(u_time * pv_changesPerSecond()) + n_nx0v75c_value(uv) * 31.7;
     float row = floor(uv.y * pv_slices());
     float h = hash21(vec2(row, tick));
-    float on = step(1.0 - pv_lsync() * 0.6, h);
-    float shift = (hash21(vec2(tick, row * 1.7)) - 0.5) * 0.25 * pv_lsync() * on;
+    float on = step(1.0 - pv_lsyncalt() * 0.6, h);
+    float shift = (hash21(vec2(tick, row * 1.7)) - 0.5) * 0.25 * pv_lsyncalt() * on;
     vec2 p = vec2(fract(uv.x + shift), uv.y);
     vec4 g = n_n5qsvir_image(p);
     float r = n_n5qsvir_image(vec2(fract(p.x + shift * 0.3), p.y)).r;
@@ -90,9 +155,14 @@ vec4 n_np30cfz_image(vec2 uv) {
     return vec4(r, g.g, b, g.a);
 }
 
+vec4 n_njsr5u8_image(vec2 uv) {
+    vec2 p = uv + (n_ncbpw9a_image(uv).rg - 0.5) * 2.0 * n_nduacnt_value(uv);
+    return n_np30cfz_image(1.0 - abs(mod(p, 2.0) - 1.0));
+}
+
 vec4 n_nx4u7ck_image(vec2 uv) {
-    vec2 p = uv + (n_nsqe32z_image(uv).rg - 0.5) * 2.0 * n_nhwxfjo_value(uv);
-    return n_np30cfz_image(fract(p));
+    vec2 p = uv + (n_n5yr33o_color(uv).rg - 0.5) * 2.0 * n_nhwxfjo_value(uv);
+    return n_njsr5u8_image(fract(p));
 }
 
 float n_nnzbren_random(vec2 uv) {
@@ -147,7 +217,7 @@ float n_nlftj7d_value(vec2 uv) {
 }
 
 float n_nijwa8x_mask(vec2 uv) {
-    float ang = radians(90.0);
+    float ang = radians(270.0);
     float x = dot(uv - 0.5, vec2(cos(ang), sin(ang))) * 1.0 + u_time * pv_scanspeed();
     float f = abs(fract(x) - 0.5) * 2.0;
     float soft = max(n_n5erlxa_value(uv), 0.0005);
