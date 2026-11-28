@@ -1,0 +1,96 @@
+{
+  "id": "multi_bulge",
+  "displayName": "Bulge Master",
+  "category": "glitch",
+  "order": 1234500005,
+  "backend": "gpu",
+  "parameters": [
+    {
+      "identifier": "radius",
+      "displayName": "Radius",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 2,
+      "defaultValue": 0.75
+    },
+    {
+      "identifier": "ratio",
+      "displayName": "Ratio",
+      "type": "float",
+      "minValue": 0.05,
+      "maxValue": 10,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "xpos",
+      "displayName": "X Position",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "ypos",
+      "displayName": "Y Position",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "smoothmode",
+      "displayName": "Smooth",
+      "type": "bool",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "bulge",
+      "displayName": "Bulge",
+      "type": "float",
+      "minValue": -20,
+      "maxValue": 20,
+      "defaultValue": 10
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {
+        "id": "buf0",
+        "scale": 1
+      }
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "side.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "buf0"
+        }
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "buf0"
+          },
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}
