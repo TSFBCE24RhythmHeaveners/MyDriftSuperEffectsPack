@@ -28,7 +28,7 @@ float n_n4ukuwf_value(vec2 uv) {
 }
 
 float n_n0bqkb6_value(vec2 uv) {
-    return n_n4ukuwf_value(uv) * 0.64;
+    return n_n4ukuwf_value(uv) * 0.6;
 }
 
 vec4 n_npukalt_color(vec2 uv) {

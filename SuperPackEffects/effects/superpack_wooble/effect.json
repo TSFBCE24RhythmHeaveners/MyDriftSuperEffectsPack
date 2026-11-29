@@ -8,7 +8,7 @@
       "identifier": "frequency",
       "displayName": "Peaks",
       "type": "float",
-      "minValue": 0.1,
+      "minValue": 0.05,
       "maxValue": 20,
       "defaultValue": 5
     },

@@ -49,7 +49,7 @@ vec4 n_nuugwna_image(vec2 uv) {
     vec2 ctr = n_n41kqso_p(uv);
     vec4 sum = vec4(0.0);
     for (int k = 0; k < 24; ++k) {
-        float s = 1.0 - 0.5 * float(k) / 23.0;
+        float s = 1.0 - 0.45 * float(k) / 23.0;
         sum += texture(u_currentTexture, ctr + (uv - ctr) * s);
     }
     return sum / 24.0;
@@ -75,12 +75,12 @@ float n_nov8jtf_value(vec2 uv) {
 }
 
 float n_n6tgtzj_value(vec2 uv) {
-    return pow(abs(n_nov8jtf_value(uv)), -0.8);
+    return pow(abs(n_nov8jtf_value(uv)), -0.75);
 }
 
 float n_nrbadk4_value(vec2 uv) {
-    float t = clamp((n_n6tgtzj_value(uv) - -0.5) / (10.0 - -0.5 + 1e-6), 0.0, 1.0);
-    return mix(0.0, 7.0, t);
+    float t = clamp((n_n6tgtzj_value(uv) - -0.5) / (11.5 - -0.5 + 1e-6), 0.0, 1.0);
+    return mix(0.0, 8.0, t);
 }
 
 vec4 n_nv20vg8_image(vec2 uv) {
